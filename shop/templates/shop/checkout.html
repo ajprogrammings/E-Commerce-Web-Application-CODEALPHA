@@ -1,0 +1,45 @@
+<!-- shop/templates/shop/checkout.html -->
+{% extends 'shop/base.html' %}
+{% block content %}
+<div style="max-width: 580px; margin: 0 auto; background: #ffffff; padding: 32px 24px; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);">
+    <div style="text-align: left; margin-bottom: 24px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">Shipping Details</h2>
+        <p style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Please enter your delivery details to place the order.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Name Field -->
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" value="{{ user.get_full_name|default:user.username }}" placeholder="John Doe" required>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+        </div>
+
+        <!-- Address Field -->
+        <div class="form-group">
+            <label for="address">Shipping Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="House no., Street name, City, Pincode" required style="resize: vertical; min-height: 90px;"></textarea>
+        </div>
+
+        <div style="background: #f8fafc; padding: 16px; border-radius: 14px; margin: 24px 0; border: 1px solid #f1f5f9; text-align: left;">
+            <p style="font-size: 0.88rem; color: #475569; display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Payment Method</span>
+                <strong style="color: #0f172a;">Cash on Delivery</strong>
+            </p>
+            <p style="font-size: 0.88rem; color: #475569; display: flex; justify-content: space-between;">
+                <span>Shipping Fee</span>
+                <strong style="color: #16a34a;">FREE</strong>
+            </p>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; padding: 14px; font-size: 1rem;">Confirm & Place Order</button>
+    </form>
+</div>
+{% endblock %}

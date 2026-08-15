@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div style="max-width: 450px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <h2 style="margin-bottom: 25px; text-align: center;">Create an Account</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p style="color: red; font-size: 0.85rem;">{{ field.errors.as_text }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Register</button>
+    </form>
+    <p style="margin-top: 20px; text-align: center; font-size: 0.9rem; color: #666;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #4CAF50; text-decoration: none; font-weight: bold;">Login here</a>
+    </p>
+</div>
+{% endblock %}

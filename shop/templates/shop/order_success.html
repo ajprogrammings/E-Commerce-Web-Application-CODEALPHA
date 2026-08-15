@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 50px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto;">
+    <div style="font-size: 4rem; color: #4CAF50; margin-bottom: 20px;">🎉</div>
+    <h2 style="color: #333; margin-bottom: 10px;">Thank You for Your Purchase!</h2>
+    <p style="color: #666; margin-bottom: 20px;">Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+    <div style="background: #f9f9f9; padding: 15px; border-radius: 4px; margin-bottom: 30px; border-left: 4px solid #4CAF50; text-align: left;">
+        <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+        <p><strong>Deliver to:</strong> {{ order.shipping_address }}</p>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn">Continue Shopping</a>
+</div>
+{% endblock %}

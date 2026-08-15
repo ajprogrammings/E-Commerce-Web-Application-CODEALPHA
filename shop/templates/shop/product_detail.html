@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <div>
+        {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px; object-fit: cover;">
+        {% else %}
+            <div style="width: 100%; height: 350px; background: #eaeaea; display: flex; align-items: center; justify-content: center; color: #999; border-radius: 8px;">No Image</div>
+        {% endif %}
+    </div>
+    <div style="display: flex; flex-direction: column; justify-content: center;">
+        <h2 style="font-size: 2rem; margin-bottom: 15px;">{{ product.name }}</h2>
+        <p style="font-size: 1.5rem; color: #4CAF50; font-weight: bold; margin-bottom: 20px;">₹{{ product.price }}</p>
+        <p style="color: #666; margin-bottom: 30px; line-height: 1.7;">{{ product.description }}</p>
+        <p style="margin-bottom: 20px; font-weight: 500;">Status: 
+            {% if product.stock > 0 %}
+                <span style="color: green;">In Stock ({{ product.stock }} left)</span>
+            {% else %}
+                <span style="color: red;">Out of Stock</span>
+            {% endif %}
+        </p>
+        {% if product.stock > 0 %}
+            <a href="{% url 'add_to_cart' product.pk %}" class="btn" style="align-self: flex-start; padding: 12px 30px;">Add to Shopping Cart</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
